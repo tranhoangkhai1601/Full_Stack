@@ -1,11 +1,25 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const StudentList = () => {
-    const [students, setStudent] = useState([]);
+    const [students, setStudent] = useState(() => {
+        try {
+            const isSaved = localStorage.getItem("students");
+            return isSaved ? JSON.parse(isSaved) : [];
+        } catch {
+            return [];
+        }
+    })
     const [studentName, setStudentName] = useState('');
+    
+    useEffect(() => {
+        localStorage.setItem("students", JSON.stringify(students))
+    }, [students]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        if (!studentName.trim()) return;
+
         console.log(studentName);
         setStudent(prev => [...prev, studentName.trim()]);
         setStudentName('');
@@ -13,6 +27,10 @@ const StudentList = () => {
     
     const handleChange = (e) => {
         setStudentName(e.target.value);
+    }
+    
+    const handleResetList = () => {
+        setStudent([]);
     }
 
     return (
@@ -26,6 +44,7 @@ const StudentList = () => {
                     <button>Submit student</button>
                 </div>
             </form>
+                <button onClick={handleResetList}>Reset list</button>
 
             <ul>
                 {students.map((student, index) => (

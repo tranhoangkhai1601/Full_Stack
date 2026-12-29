@@ -11,8 +11,8 @@ createRoot(document.getElementById('root')).render(
 
     <Counter></Counter> */}
 
-      {/* <StudentList></StudentList> */}
+      <StudentList></StudentList>
 
-      <ToDoList></ToDoList>
+      {/* <ToDoList></ToDoList> */}
   </>
 )
