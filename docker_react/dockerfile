@@ -1,0 +1,18 @@
+FROM node:27.0.0-alpha.0.5.0-trixie-slim
+
+RUN groupadd -f users
+RUN useradd -r -m -g users -s /usr/sbin/nologin jan16
+
+WORKDIR /app
+RUN chown -R jan16:users /app
+
+COPY --chown=jan16:users package*.json ./
+
+USER jan16
+RUN npm install
+
+COPY --chown=jan16:users . .
+
+EXPOSE 5173
+
+CMD [ "npm", "run", "dev", "--", "--host" ]
