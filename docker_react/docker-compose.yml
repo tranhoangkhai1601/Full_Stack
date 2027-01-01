@@ -1,0 +1,9 @@
+services:
+  frontend:
+    image: jan16hcm/docker_react:0.2.0
+    container_name: docker_react_pull
+
+    ports:
+      - 8080:80
+
+    restart: unless-stopped
